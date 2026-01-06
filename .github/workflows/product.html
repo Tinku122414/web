@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - SportStore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header (same as index.html) -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <span><i class="fas fa-phone"></i> +91-7676798989</span>
+                    <span><i class="fas fa-envelope"></i> care@sportstore.com</span>
+                </div>
+                <div class="top-bar-right">
+                    <a href="#stores">Store Locator</a>
+                    <a href="#support">Support</a>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <h1><a href="index.html" style="color: #e74c3c; text-decoration: none;"><i class="fas fa-running"></i> SportStore</a></h1>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#categories">Categories</a></li>
+                        <li><a href="index.html#deals">Deals</a></li>
+                        <li><a href="index.html#brands">Brands</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search products...">
+                            <button><i class="fas fa-search"></i></button>
+                        </div>
+                        <a href="#account" class="account-btn"><i class="fas fa-user"></i></a>
+                        <a href="#wishlist" class="wishlist-btn"><i class="fas fa-heart"></i></a>
+                        <a href="#cart" class="cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="#categories">Categories</a>
+            <span>/</span>
+            <a href="#clothing">Clothing</a>
+            <span>/</span>
+            <span id="product-name">Product Name</span>
+        </div>
+    </div>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-wrapper">
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img id="main-product-image" src="" alt="Product">
+                        <div class="zoom-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="thumbnail-images">
+                        <div class="thumbnail active">
+                            <img src="" alt="Product 1">
+                        </div>
+                        <div class="thumbnail">
+                            <img src="" alt="Product 2">
+                        </div>
+                        <div class="thumbnail">
+                            <img src="" alt="Product 3">
+                        </div>
+                        <div class="thumbnail">
+                            <img src="" alt="Product 4">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    <h1 id="product-title">Product Name</h1>
+                    <div class="product-rating">
+                        <div class="stars" id="product-stars"></div>
+                        <span id="product-reviews"></span>
+                        <a href="#reviews" class="write-review">Write a review</a>
+                    </div>
+                    
+                    <div class="price-section">
+                        <div class="current-price" id="product-price">₹0</div>
+                        <div class="original-price" id="product-original-price">₹0</div>
+                        <div class="discount-badge" id="product-discount"></div>
+                    </div>
+
+                    <div class="product-description">
+                        <h3>Description</h3>
+                        <p id="product-description">High-quality sports product designed for performance and comfort. Made with premium materials to ensure durability and style.</p>
+                    </div>
+
+                    <div class="product-features">
+                        <h3>Key Features</h3>
+                        <ul id="product-features">
+                            <li>Premium quality materials</li>
+                            <li>Professional grade performance</li>
+                            <li>Comfortable fit and design</li>
+                            <li>Durable construction</li>
+                        </ul>
+                    </div>
+
+                    <div class="size-selector">
+                        <h3>Select Size</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="S">S</button>
+                            <button class="size-btn" data-size="M">M</button>
+                            <button class="size-btn active" data-size="L">L</button>
+                            <button class="size-btn" data-size="XL">XL</button>
+                            <button class="size-btn" data-size="XXL">XXL</button>
+                        </div>
+                        <a href="#size-guide" class="size-guide">Size Guide</a>
+                    </div>
+
+                    <div class="color-selector">
+                        <h3>Select Color</h3>
+                        <div class="color-options">
+                            <button class="color-btn active" data-color="black" style="background: #000;"></button>
+                            <button class="color-btn" data-color="blue" style="background: #3498db;"></button>
+                            <button class="color-btn" data-color="red" style="background: #e74c3c;"></button>
+                            <button class="color-btn" data-color="green" style="background: #27ae60;"></button>
+                        </div>
+                    </div>
+
+                    <div class="quantity-selector">
+                        <h3>Quantity</h3>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="quantity-minus">-</button>
+                            <input type="number" id="quantity-input" value="1" min="1" max="10">
+                            <button class="quantity-btn" id="quantity-plus">+</button>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn btn-primary add-to-cart-btn" id="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-outline buy-now-btn" id="buy-now">
+                            Buy Now
+                        </button>
+                        <button class="wishlist-btn-detail" id="add-to-wishlist">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Free Shipping</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-undo"></i>
+                            <span>30-Day Returns</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>1 Year Warranty</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>In Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="description">Description</button>
+                <button class="tab-btn" data-tab="specifications">Specifications</button>
+                <button class="tab-btn" data-tab="reviews">Reviews</button>
+                <button class="tab-btn" data-tab="shipping">Shipping & Returns</button>
+            </div>
+            
+            <div class="tab-content">
+                <div class="tab-pane active" id="description">
+                    <h3>Product Description</h3>
+                    <p>Experience the perfect blend of comfort, style, and performance with this premium sports product. Designed for athletes and fitness enthusiasts who demand the best, this product combines cutting-edge technology with superior materials to deliver exceptional results.</p>
+                    <p>Whether you're training for competition or enjoying casual activities, this product provides the support and functionality you need to perform at your best. The ergonomic design ensures a perfect fit, while the high-quality construction guarantees durability and long-lasting performance.</p>
+                </div>
+                
+                <div class="tab-pane" id="specifications">
+                    <h3>Technical Specifications</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>Material</td>
+                            <td>Premium Polyester Blend</td>
+                        </tr>
+                        <tr>
+                            <td>Weight</td>
+                            <td>250g</td>
+                        </tr>
+                        <tr>
+                            <td>Dimensions</td>
+                            <td>30cm x 20cm x 10cm</td>
+                        </tr>
+                        <tr>
+                            <td>Care Instructions</td>
+                            <td>Machine wash cold, tumble dry low</td>
+                        </tr>
+                        <tr>
+                            <td>Origin</td>
+                            <td>Made in India</td>
+                        </tr>
+                        <tr>
+                            <td>Warranty</td>
+                            <td>1 Year Manufacturer Warranty</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="tab-pane" id="reviews">
+                    <h3>Customer Reviews</h3>
+                    <div class="reviews-summary">
+                        <div class="overall-rating">
+                            <div class="rating-number">4.5</div>
+                            <div class="rating-stars">
+                                <div class="stars">★★★★☆</div>
+                                <span>Based on 128 reviews</span>
+                            </div>
+                        </div>
+                        <div class="rating-breakdown">
+                            <div class="rating-bar">
+                                <span>5 stars</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 60%;"></div>
+                                </div>
+                                <span>60%</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>4 stars</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 25%;"></div>
+                                </div>
+                                <span>25%</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>3 stars</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 10%;"></div>
+                                </div>
+                                <span>10%</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>2 stars</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 3%;"></div>
+                                </div>
+                                <span>3%</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>1 star</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 2%;"></div>
+                                </div>
+                                <span>2%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-form">
+                        <h4>Write a Review</h4>
+                        <form id="review-form">
+                            <div class="form-group">
+                                <label>Your Rating</label>
+                                <div class="rating-input">
+                                    <button type="button" class="star-btn" data-rating="1">☆</button>
+                                    <button type="button" class="star-btn" data-rating="2">☆</button>
+                                    <button type="button" class="star-btn" data-rating="3">☆</button>
+                                    <button type="button" class="star-btn" data-rating="4">☆</button>
+                                    <button type="button" class="star-btn" data-rating="5">☆</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Your Email</label>
+                                <input type="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Your Review</label>
+                                <textarea rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Review</button>
+                        </form>
+                    </div>
+                    
+                    <div class="reviews-list">
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <strong>John Doe</strong>
+                                    <div class="review-rating">★★★★★</div>
+                                </div>
+                                <div class="review-date">2 days ago</div>
+                            </div>
+                            <div class="review-content">
+                                <p>Excellent product! Great quality and fits perfectly. Would definitely recommend to others.</p>
+                            </div>
+                        </div>
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <strong>Jane Smith</strong>
+                                    <div class="review-rating">★★★★☆</div>
+                                </div>
+                                <div class="review-date">1 week ago</div>
+                            </div>
+                            <div class="review-content">
+                                <p>Good product overall. The material is comfortable and the design is stylish. Shipping was fast too.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane" id="shipping">
+                    <h3>Shipping Information</h3>
+                    <div class="shipping-info">
+                        <h4>Delivery Options</h4>
+                        <ul>
+                            <li>Standard Delivery: 5-7 business days - Free</li>
+                            <li>Express Delivery: 2-3 business days - ₹199</li>
+                            <li>Same Day Delivery: Available in select cities - ₹299</li>
+                        </ul>
+                        
+                        <h4>Return Policy</h4>
+                        <ul>
+                            <li>30-day return policy from date of delivery</li>
+                            <li>Products must be unused and in original packaging</li>
+                            <li>Free return shipping for defective items</li>
+                            <li>Refund processed within 7 business days of return receipt</li>
+                        </ul>
+                        
+                        <h4>Warranty Information</h4>
+                        <ul>
+                            <li>1 year manufacturer warranty against defects</li>
+                            <li>Covers manufacturing defects and workmanship issues</li>
+                            <li>Does not cover normal wear and tear or misuse</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2>Related Products</h2>
+            <div class="related-grid" id="related-grid">
+                <!-- Related products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as index.html) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About SportStore</h3>
+                    <p>Your one-stop destination for all sporting goods and equipment.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#returns">Returns</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +91-7676798989</p>
+                    <p><i class="fas fa-envelope"></i> care@sportstore.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Bangalore, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SportStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <button class="btn btn-primary checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>
